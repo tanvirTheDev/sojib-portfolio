@@ -4,6 +4,7 @@ import { Projects } from "@/components/site/Projects";
 import { Bento } from "@/components/site/Bento";
 import { Services } from "@/components/site/Services";
 import { Process } from "@/components/site/Process";
+import { Faq } from "@/components/site/Faq";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <Bento />
         <Services />
         <Process />
+        <Faq />
         {/* Remaining sections land here in the next phases. */}
         <div className="h-[60vh]" />
       </main>
