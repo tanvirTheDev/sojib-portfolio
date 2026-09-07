@@ -1,0 +1,105 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "motion/react";
+import type { ComponentProps, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { ArrowRight } from "@/components/ui/Icons";
+import { Magnetic } from "@/components/motion/Magnetic";
+
+type Variant = "primary" | "light" | "outline";
+
+const SHELL: Record<Variant, string> = {
+  // Figma: bg #000, radius 10, h 64, inner padding 6
+  primary: "bg-black text-white shadow-cta",
+  // Used on the orange bento card — white chip on a saturated ground
+  light: "bg-white text-ink shadow-[0_1px_2px_rgba(23,24,28,0.10)]",
+  outline: "bg-white text-ink ring-1 ring-line shadow-nav",
+};
+
+const BADGE: Record<Variant, string> = {
+  primary: "bg-[#212121] text-white ring-1 ring-[#666]",
+  light: "bg-ink text-white",
+  outline: "bg-ink text-white",
+};
+
+type ButtonProps = {
+  children: ReactNode;
+  href?: string;
+  variant?: Variant;
+  /** Trailing arrow badge, as drawn in the design. */
+  withArrow?: boolean;
+  className?: string;
+  magnetic?: boolean;
+  block?: boolean;
+} & Omit<ComponentProps<"button">, "ref" | "children" | "className">;
+
+/**
+ * The single CTA used across the site. The label sits on a black slab with a
+ * bordered arrow badge; on hover a sheen sweeps across and the badge nudges
+ * forward, so the whole control reads as "this goes somewhere".
+ */
+export function Button({
+  children,
+  href,
+  variant = "primary",
+  withArrow = true,
+  className,
+  magnetic = true,
+  block = false,
+  ...rest
+}: ButtonProps) {
+  const content = (
+    <motion.span
+      className={cn(
+        "group/btn relative isolate inline-flex h-16 items-center justify-center gap-2 overflow-hidden rounded-btn p-1.5 pl-5",
+        "text-base font-medium tracking-[-0.16px]",
+        block ? "w-full" : "w-fit min-w-42.5",
+        SHELL[variant],
+        className,
+      )}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+    >
+      {/* Sheen — a light band that crosses the slab on hover */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 translate-x-[-120%] bg-linear-to-r from-transparent via-white/22 to-transparent transition-transform duration-700 ease-out-expo group-hover/btn:translate-x-[120%]"
+      />
+
+      <span className={cn("whitespace-nowrap", block && "flex-1 text-center")}>
+        {children}
+      </span>
+
+      {withArrow && (
+        <span
+          className={cn(
+            "relative grid size-7 shrink-0 place-items-center overflow-hidden rounded-chip transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5",
+            BADGE[variant],
+          )}
+        >
+          {/* Two arrows: the first leaves, the second arrives. */}
+          <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-6" />
+          <ArrowRight className="absolute size-4 -translate-x-6 transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0" />
+        </span>
+      )}
+    </motion.span>
+  );
+
+  const shellClass = cn("inline-flex", block && "w-full");
+
+  const inner = href ? (
+    <Link href={href} className={shellClass} data-cursor="hover">
+      {content}
+    </Link>
+  ) : (
+    <button type="button" className={shellClass} data-cursor="hover" {...rest}>
+      {content}
+    </button>
+  );
+
+  if (!magnetic) return inner;
+
+  return <Magnetic className={cn("inline-flex", block && "w-full")}>{inner}</Magnetic>;
+}
