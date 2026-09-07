@@ -142,7 +142,7 @@ export function Hero() {
                       { text: "Digital Products ", accent: true },
                       { text: "That Look Better Work Smarter & Convert Better." },
                     ]}
-                    className={`${HEADLINE} leading-[1.223] lg:w-[1179px] lg:max-w-none`}
+                    className={`${HEADLINE} leading-[1.223] lg:w-full lg:max-w-[1179px]`}
                   />
                 </h1>
 

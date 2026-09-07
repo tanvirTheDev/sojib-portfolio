@@ -87,7 +87,7 @@ export function Contact() {
         </div>
 
         {/* ---- Two cards ---- */}
-        <div className="grid w-full gap-[34.4px] lg:grid-cols-2">
+        <div className="grid w-full grid-cols-1 gap-[34.4px] lg:grid-cols-2">
           {/* Details */}
           <motion.div
             data-reveal

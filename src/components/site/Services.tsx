@@ -60,7 +60,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
     >
       <div className="card-wash flex flex-col items-stretch gap-11 rounded-3xl border border-line p-6 lg:flex-row lg:items-end">
         {/* Copy */}
-        <div className="flex flex-col gap-8 lg:w-[480px]">
+        <div className="flex min-w-0 flex-col gap-8 lg:shrink lg:basis-[480px]">
           <div className="flex flex-col gap-6">
             {/* Icon tile — radial black gradient with a white ring, per Figma */}
             <motion.span
@@ -91,7 +91,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         </div>
 
         {/* Collage — exported flat from Figma, so the tiling matches per card */}
-        <div className="relative aspect-375/303 w-full shrink-0 overflow-hidden bg-[#f4f4f4] lg:w-[375px]">
+        <div className="relative aspect-375/303 w-full min-w-0 overflow-hidden bg-[#f4f4f4] lg:w-auto lg:shrink lg:basis-[375px]">
           <motion.div
             style={reduced ? undefined : { y: collageY }}
             className="absolute inset-0"

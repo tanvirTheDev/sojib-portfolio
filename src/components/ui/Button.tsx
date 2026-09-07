@@ -22,23 +22,28 @@ const SHELL: Record<Variant, string> = {
  * Figma uses three CTA sizes: 64px in the hero, 44px inside service cards,
  * and a 59.125px one in Pricing (that whole section is scaled 1.34375x).
  */
+/**
+ * min-w is a Figma-exact floor, but a hard px minimum on a full-width mobile
+ * button forces it wider than its container. `min-w-0` below `sm` lets it
+ * shrink to content; the real minimum only applies once there's room for it.
+ */
 const SIZE: Record<Size, { shell: string; badge: string; icon: string }> = {
-  lg: { shell: "h-16 min-w-42.5 pl-5 text-base", badge: "size-7 rounded-chip", icon: "size-4" },
-  md: { shell: "h-11 min-w-40 pl-[18.5px] text-base", badge: "size-7 rounded-chip", icon: "size-4" },
+  lg: { shell: "h-16 min-w-0 sm:min-w-42.5 pl-5 text-base", badge: "size-7 rounded-chip", icon: "size-4" },
+  md: { shell: "h-11 min-w-0 sm:min-w-40 pl-[18.5px] text-base", badge: "size-7 rounded-chip", icon: "size-4" },
   xl: {
-    shell: "h-[59.125px] min-w-[215px] pl-[16.125px] text-[21.5px] tracking-[-0.215px]",
+    shell: "h-[59.125px] min-w-0 sm:min-w-[215px] pl-[16.125px] text-[21.5px] tracking-[-0.215px]",
     badge: "size-[37.625px] rounded-[10.75px]",
     icon: "size-[21.5px]",
   },
   "2xl": {
     shell:
-      "h-[69.942px] min-w-[269.915px] pl-[17.2px] text-[clamp(1.05rem,1.19vw,22.933px)] tracking-[-0.2293px]",
+      "h-[69.942px] min-w-0 sm:min-w-[269.915px] pl-[17.2px] text-[clamp(1.05rem,1.19vw,22.933px)] tracking-[-0.2293px]",
     badge: "size-[40.133px] rounded-[11.467px]",
     icon: "size-[22.933px]",
   },
   "3xl": {
     shell:
-      "h-[clamp(64px,5.52vw,105.973px)] min-w-[clamp(240px,21.3vw,408.961px)] pl-[21.717px] text-[clamp(1.15rem,1.77vw,34px)] tracking-[-0.3475px] gap-[26.061px]",
+      "h-[clamp(64px,5.52vw,105.973px)] min-w-0 sm:min-w-[clamp(240px,21.3vw,408.961px)] pl-[21.717px] text-[clamp(1.15rem,1.77vw,34px)] tracking-[-0.3475px] gap-[26.061px]",
     badge: "size-[clamp(40px,3.17vw,60.808px)] rounded-[17.374px]",
     icon: "size-[clamp(22px,1.81vw,34.747px)]",
   },
