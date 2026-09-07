@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { Bento } from "@/components/site/Bento";
 
 export default function HomePage() {
   return (
@@ -7,8 +8,9 @@ export default function HomePage() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Bento />
         {/* Remaining sections land here in the next phases. */}
-        <div className="h-[120vh]" />
+        <div className="h-[60vh]" />
       </main>
     </>
   );
