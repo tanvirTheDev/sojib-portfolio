@@ -1,13 +1,16 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { Projects } from "@/components/site/Projects";
 import { Bento } from "@/components/site/Bento";
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
+      {/* Section order follows the Figma frame order on the Home page. */}
       <main id="main">
         <Hero />
+        <Projects />
         <Bento />
         {/* Remaining sections land here in the next phases. */}
         <div className="h-[60vh]" />
