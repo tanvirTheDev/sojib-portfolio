@@ -8,7 +8,7 @@ import { ArrowRight } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/motion/Magnetic";
 
 type Variant = "primary" | "light" | "outline";
-type Size = "md" | "lg" | "xl";
+type Size = "md" | "lg" | "xl" | "2xl" | "3xl";
 
 const SHELL: Record<Variant, string> = {
   // Figma: bg #000, radius 10, h 64, inner padding 6
@@ -29,6 +29,18 @@ const SIZE: Record<Size, { shell: string; badge: string; icon: string }> = {
     shell: "h-[59.125px] min-w-[215px] pl-[16.125px] text-[21.5px] tracking-[-0.215px]",
     badge: "size-[37.625px] rounded-[10.75px]",
     icon: "size-[21.5px]",
+  },
+  "2xl": {
+    shell:
+      "h-[69.942px] min-w-[269.915px] pl-[17.2px] text-[clamp(1.05rem,1.19vw,22.933px)] tracking-[-0.2293px]",
+    badge: "size-[40.133px] rounded-[11.467px]",
+    icon: "size-[22.933px]",
+  },
+  "3xl": {
+    shell:
+      "h-[clamp(64px,5.52vw,105.973px)] min-w-[clamp(240px,21.3vw,408.961px)] pl-[21.717px] text-[clamp(1.15rem,1.77vw,34px)] tracking-[-0.3475px] gap-[26.061px]",
+    badge: "size-[clamp(40px,3.17vw,60.808px)] rounded-[17.374px]",
+    icon: "size-[clamp(22px,1.81vw,34.747px)]",
   },
 };
 

@@ -7,6 +7,8 @@ import { Process } from "@/components/site/Process";
 import { Faq } from "@/components/site/Faq";
 import { Pricing } from "@/components/site/Pricing";
 import { Testimonials } from "@/components/site/Testimonials";
+import { Contact } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Footer";
 
 export default function HomePage() {
   return (
@@ -22,9 +24,9 @@ export default function HomePage() {
         <Faq />
         <Pricing />
         <Testimonials />
-        {/* Remaining sections land here in the next phases. */}
-        <div className="h-[60vh]" />
+        <Contact />
       </main>
+      <Footer />
     </>
   );
 }
