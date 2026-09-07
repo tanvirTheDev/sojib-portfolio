@@ -8,25 +8,33 @@ import { ArrowRight } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/motion/Magnetic";
 
 type Variant = "primary" | "light" | "outline";
-type Size = "md" | "lg";
+type Size = "md" | "lg" | "xl";
 
 const SHELL: Record<Variant, string> = {
   // Figma: bg #000, radius 10, h 64, inner padding 6
   primary: "bg-black text-white shadow-cta",
   // Used on the orange bento card — white chip on a saturated ground
-  light: "bg-white text-ink shadow-[0_1px_2px_rgba(23,24,28,0.10)]",
+  light: "bg-white text-ink ring-[1.344px] ring-line",
   outline: "bg-white text-ink ring-1 ring-line shadow-nav",
 };
 
-/** Figma uses two CTA heights: 64px in the hero, 44px inside cards. */
-const SIZE: Record<Size, string> = {
-  lg: "h-16 min-w-42.5 pl-5",
-  md: "h-11 min-w-40 pl-[18.5px]",
+/**
+ * Figma uses three CTA sizes: 64px in the hero, 44px inside service cards,
+ * and a 59.125px one in Pricing (that whole section is scaled 1.34375x).
+ */
+const SIZE: Record<Size, { shell: string; badge: string; icon: string }> = {
+  lg: { shell: "h-16 min-w-42.5 pl-5 text-base", badge: "size-7 rounded-chip", icon: "size-4" },
+  md: { shell: "h-11 min-w-40 pl-[18.5px] text-base", badge: "size-7 rounded-chip", icon: "size-4" },
+  xl: {
+    shell: "h-[59.125px] min-w-[215px] pl-[16.125px] text-[21.5px] tracking-[-0.215px]",
+    badge: "size-[37.625px] rounded-[10.75px]",
+    icon: "size-[21.5px]",
+  },
 };
 
 const BADGE: Record<Variant, string> = {
   primary: "bg-[#212121] text-white ring-1 ring-[#666]",
-  light: "bg-ink text-white",
+  light: "bg-well text-ink ring-[1.344px] ring-line",
   outline: "bg-ink text-white",
 };
 
@@ -62,8 +70,8 @@ export function Button({
     <motion.span
       className={cn(
         "group/btn relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-btn p-1.5",
-        "text-base font-medium tracking-[-0.16px]",
-        SIZE[size],
+        "font-medium tracking-[-0.16px]",
+        SIZE[size].shell,
         block ? "w-full" : "w-fit",
         SHELL[variant],
         className,
@@ -85,13 +93,14 @@ export function Button({
       {withArrow && (
         <span
           className={cn(
-            "relative grid size-7 shrink-0 place-items-center overflow-hidden rounded-chip transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5",
+            "relative grid shrink-0 place-items-center overflow-hidden transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0.5",
+            SIZE[size].badge,
             BADGE[variant],
           )}
         >
           {/* Two arrows: the first leaves, the second arrives. */}
-          <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-6" />
-          <ArrowRight className="absolute size-4 -translate-x-6 transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0" />
+          <ArrowRight className={cn(SIZE[size].icon, "transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-10")} />
+          <ArrowRight className={cn(SIZE[size].icon, "absolute -translate-x-10 transition-transform duration-500 ease-out-expo group-hover/btn:translate-x-0")} />
         </span>
       )}
     </motion.span>
