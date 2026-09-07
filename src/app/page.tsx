@@ -6,6 +6,7 @@ import { Services } from "@/components/site/Services";
 import { Process } from "@/components/site/Process";
 import { Faq } from "@/components/site/Faq";
 import { Pricing } from "@/components/site/Pricing";
+import { Testimonials } from "@/components/site/Testimonials";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,7 @@ export default function HomePage() {
         <Process />
         <Faq />
         <Pricing />
+        <Testimonials />
         {/* Remaining sections land here in the next phases. */}
         <div className="h-[60vh]" />
       </main>

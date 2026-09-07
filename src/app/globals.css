@@ -112,6 +112,19 @@ html.lenis body {
   );
 }
 
+/* Testimonials scroll forever: the track holds two copies of the list and
+   slides exactly one copy's width, so the seam never shows. */
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  animation: marquee-x var(--marquee-duration, 52s) linear infinite;
+  will-change: transform;
+}
+
 @utility edge-fade-x {
   mask-image: linear-gradient(
     to right,
@@ -143,5 +156,10 @@ html.lenis body {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* The blanket duration override above would snap the marquee to its end
+     frame, so stop it outright instead. */
+  .marquee-track {
+    animation: none !important;
   }
 }
