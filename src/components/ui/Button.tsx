@@ -8,6 +8,7 @@ import { ArrowRight } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/motion/Magnetic";
 
 type Variant = "primary" | "light" | "outline";
+type Size = "md" | "lg";
 
 const SHELL: Record<Variant, string> = {
   // Figma: bg #000, radius 10, h 64, inner padding 6
@@ -15,6 +16,12 @@ const SHELL: Record<Variant, string> = {
   // Used on the orange bento card — white chip on a saturated ground
   light: "bg-white text-ink shadow-[0_1px_2px_rgba(23,24,28,0.10)]",
   outline: "bg-white text-ink ring-1 ring-line shadow-nav",
+};
+
+/** Figma uses two CTA heights: 64px in the hero, 44px inside cards. */
+const SIZE: Record<Size, string> = {
+  lg: "h-16 min-w-42.5 pl-5",
+  md: "h-11 min-w-40 pl-[18.5px]",
 };
 
 const BADGE: Record<Variant, string> = {
@@ -27,6 +34,7 @@ type ButtonProps = {
   children: ReactNode;
   href?: string;
   variant?: Variant;
+  size?: Size;
   /** Trailing arrow badge, as drawn in the design. */
   withArrow?: boolean;
   className?: string;
@@ -43,6 +51,7 @@ export function Button({
   children,
   href,
   variant = "primary",
+  size = "lg",
   withArrow = true,
   className,
   magnetic = true,
@@ -52,9 +61,10 @@ export function Button({
   const content = (
     <motion.span
       className={cn(
-        "group/btn relative isolate inline-flex h-16 items-center justify-center gap-2 overflow-hidden rounded-btn p-1.5 pl-5",
+        "group/btn relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-btn p-1.5",
         "text-base font-medium tracking-[-0.16px]",
-        block ? "w-full" : "w-fit min-w-42.5",
+        SIZE[size],
+        block ? "w-full" : "w-fit",
         SHELL[variant],
         className,
       )}
