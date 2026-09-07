@@ -37,15 +37,15 @@ if (selector) {
 // Let entrance animations settle.
 await page.waitForTimeout(2800);
 
-if (selector) {
-  // A section taller than the viewport has reveals that legitimately have not
-  // fired yet. For a design comparison we want the settled state, so pin every
-  // reveal to its end state before capturing.
-  await page.addStyleTag({
-    content: "[data-reveal]{opacity:1!important;transform:none!important}",
-  });
-  await page.waitForTimeout(250);
-}
+// Anything outside the viewport has reveals that legitimately have not fired
+// yet — that applies to a tall section and to a full-page capture alike. For a
+// design comparison we want the settled state, so pin every reveal to its end.
+await page.addStyleTag({
+  content:
+    "[data-reveal]{opacity:1!important;transform:none!important}" +
+    "[data-reveal] *{opacity:1!important;transform:none!important}",
+});
+await page.waitForTimeout(300);
 
 if (selector) {
   await page.locator(selector).screenshot({ path: out });

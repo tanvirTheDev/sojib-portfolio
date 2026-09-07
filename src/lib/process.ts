@@ -1,13 +1,5 @@
-/**
- * Figma's asset CDN answered every export request for this section with 202
- * (queued, never ready) while it was built, so the three watermarks and the
- * two connector arrows are not in the repo yet. Everything that consumes them
- * is written and guarded by this flag — flip it to true once
- *   public/img/process/{idea,design,launch}.png
- *   public/icons/process-arrow-{top,bottom}.svg
- * are downloaded, and the art appears with no other change.
- */
-export const PROCESS_ART_AVAILABLE = false;
+/** Watermarks are in the repo; the arrows are drawn from their exported paths. */
+export const PROCESS_ART_AVAILABLE = true;
 
 export type ProcessStep = {
   number: string;

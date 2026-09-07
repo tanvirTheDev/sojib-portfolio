@@ -135,11 +135,11 @@ export function Process() {
           <>
             <ProcessArrow
               variant="top"
-              className="pointer-events-none absolute -top-[70px] left-[26.8%] hidden w-[129px] lg:block"
+              className="pointer-events-none absolute -top-[70px] left-[26.8%] hidden w-[131px] lg:block"
             />
             <ProcessArrow
               variant="bottom"
-              className="pointer-events-none absolute -bottom-[74px] left-[61.4%] hidden w-[137px] lg:block"
+              className="pointer-events-none absolute -bottom-[74px] left-[61.4%] hidden w-[143px] lg:block"
             />
           </>
         )}

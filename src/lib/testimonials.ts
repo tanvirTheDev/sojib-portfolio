@@ -2,17 +2,11 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  /** Portrait from Figma. See TESTIMONIAL_PHOTOS_AVAILABLE below. */
+  /** Portrait exported from Figma. */
   image: string;
 };
 
-/**
- * Figma's asset CDN was returning 202 for every export while this section was
- * built, so the six portraits are not in the repo. Until they are, each card
- * shows a monogram tile. Download the files to the paths below and flip this
- * to true — nothing else changes.
- */
-export const TESTIMONIAL_PHOTOS_AVAILABLE = false;
+export const TESTIMONIAL_PHOTOS_AVAILABLE = true;
 
 export const TESTIMONIALS: Testimonial[] = [
   {
