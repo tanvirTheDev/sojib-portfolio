@@ -20,15 +20,10 @@ export const CONTACT = {
 
 export type Social = { label: string; url?: string };
 
-/**
- * Figma draws LinkedIn, Behance and Dribbble marks in the footer, but the
- * file carries no destinations and the client has not supplied profile URLs.
- * Entries without a url render as plain marks rather than dead links.
- */
 export const SOCIALS: Social[] = [
-  { label: "LinkedIn" },
-  { label: "Behance" },
-  { label: "Dribbble" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/showfill/" },
+  { label: "Behance", url: "https://www.behance.net/showfill" },
+  { label: "Dribbble", url: "https://dribbble.com/showfill" },
 ];
 
 export const SOCIAL_ICONS_AVAILABLE = true;
