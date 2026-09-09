@@ -93,12 +93,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     </motion.div>
   );
 
-  return project.href ? (
-    <Link href={project.href} className="block">
+  if (!project.href) return card;
+
+  // Every card currently points out to Dribbble rather than an in-app
+  // case-study route — external, so it needs its own tab and rel hardening.
+  const isExternal = /^https?:\/\//.test(project.href);
+
+  return (
+    <Link
+      href={project.href}
+      className="block"
+      {...(isExternal && { target: "_blank", rel: "noreferrer noopener" })}
+    >
       {card}
     </Link>
-  ) : (
-    card
   );
 }
 
