@@ -130,7 +130,9 @@ export function Projects() {
       <div className="mt-15 flex justify-center">
         <Magnetic>
           <Link
-            href="/#projects"
+            href="https://dribbble.com/showfill"
+            target="_blank"
+            rel="noreferrer noopener"
             data-cursor="hover"
             className={cn(
               "group/all relative inline-flex items-center justify-center gap-[14.141px] overflow-hidden rounded-[11.313px] bg-white",
