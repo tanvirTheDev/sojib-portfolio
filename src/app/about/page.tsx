@@ -5,6 +5,7 @@ import {
   AboutIntro,
   Philosophy,
   Experience,
+  Gallery,
 } from "@/components/site/AboutContent";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function AboutPage() {
         <AboutIntro />
         <Philosophy />
         <Experience />
+        <Gallery />
       </main>
       <Footer />
     </>

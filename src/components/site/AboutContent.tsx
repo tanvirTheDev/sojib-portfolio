@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
 import { AboutSection } from "@/components/site/AboutSection";
-import { PHILOSOPHY, EXPERIENCE } from "@/lib/about";
+import { PHILOSOPHY, EXPERIENCE, GALLERY, type GalleryPhoto } from "@/lib/about";
 import { clipUp, EASE_OUT_EXPO, inView, riseIn, stagger } from "@/lib/motion";
 import { useParallax } from "@/hooks/useParallax";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -163,5 +164,42 @@ export function Experience() {
         ))}
       </motion.ol>
     </AboutSection>
+  );
+}
+
+function GalleryCard({ photo }: { photo: GalleryPhoto }) {
+  return (
+    <div className="mr-6 h-[460px] w-[372px] shrink-0 overflow-hidden rounded-2xl bg-white p-[5px]">
+      <div className="relative h-full w-full overflow-hidden rounded-[14px]">
+        <Image src={photo.image} alt="" fill sizes="372px" className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
+export function Gallery() {
+  // Two copies back to back, same trick as the testimonials marquee: the
+  // track slides exactly one copy's width so the loop restarts unseen.
+  const track = [...GALLERY, ...GALLERY];
+
+  return (
+    <section
+      aria-label="Behind the scenes"
+      className="section-y w-full overflow-hidden"
+    >
+      <div className="edge-fade-x group flex w-full">
+        <div
+          style={{ "--marquee-duration": "90s" } as React.CSSProperties}
+          className={cn(
+            "marquee-track flex w-max",
+            "group-hover:[animation-play-state:paused]",
+          )}
+        >
+          {track.map((photo, i) => (
+            <GalleryCard key={i} photo={photo} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

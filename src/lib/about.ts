@@ -20,17 +20,39 @@ export const PHILOSOPHY = [
 export const EXPERIENCE = [
   {
     role: "Senior UI/UX Designer",
-    company: "Ecomgiantz, Dhaka",
-    period: "2026–On Going",
+    company: "Flatpay, Copenhagen, Denmark",
+    period: "2025–On Going",
+  },
+  {
+    role: "Mid UI/UX Designer",
+    company: "LearnUpon, Dublin, Ireland",
+    period: "2023–2024",
   },
   {
     role: "Junior UI/UX Designer",
-    company: "Signature Park, Dhaka",
-    period: "2024–2026",
+    company: "Signature Park, Dhaka, Bangladesh",
+    period: "2022–2023",
   },
   {
     role: "UI/UX Designer Intern",
-    company: "Signature Park, Dhaka",
-    period: "2022–2023",
+    company: "Signature Park, Dhaka, Bangladesh",
+    period: "2020–2020",
   },
+];
+
+export type GalleryPhoto = { image: string };
+
+/** Behind-the-scenes strip beneath Experience — sketches, workshops, the team. */
+export const GALLERY: GalleryPhoto[] = [
+  { image: "/img/about/gallery/01.jpg" },
+  { image: "/img/about/gallery/02.jpg" },
+  { image: "/img/about/gallery/03.jpg" },
+  { image: "/img/about/gallery/04.jpg" },
+  { image: "/img/about/gallery/05.jpg" },
+  { image: "/img/about/gallery/06.jpg" },
+  { image: "/img/about/gallery/07.jpg" },
+  { image: "/img/about/gallery/08.jpg" },
+  { image: "/img/about/gallery/09.jpg" },
+  { image: "/img/about/gallery/10.jpg" },
+  { image: "/img/about/gallery/11.jpg" },
 ];
