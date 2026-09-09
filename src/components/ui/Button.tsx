@@ -124,9 +124,15 @@ export function Button({
   );
 
   const shellClass = cn("inline-flex", block && "w-full");
+  const isExternal = href ? /^https?:\/\//.test(href) : false;
 
   const inner = href ? (
-    <Link href={href} className={shellClass} data-cursor="hover">
+    <Link
+      href={href}
+      className={shellClass}
+      data-cursor="hover"
+      {...(isExternal && { target: "_blank", rel: "noreferrer noopener" })}
+    >
       {content}
     </Link>
   ) : (

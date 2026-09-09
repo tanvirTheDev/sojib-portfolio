@@ -122,7 +122,7 @@ export function Contact() {
                 </p>
               </div>
 
-              <Button href={`mailto:${CONTACT.email}`} size="2xl">
+              <Button href={CONTACT.calendly} size="2xl">
                 Book a Free Call
               </Button>
             </div>
@@ -147,6 +147,13 @@ export function Contact() {
                   Use our convenient contact form to reach out with questions,
                   feedback, or collaboration inquiries.
                 </p>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  data-cursor="hover"
+                  className="w-fit text-[clamp(1rem,1.04vw,20px)] leading-[1.4] font-medium tracking-[-0.2293px] text-ink transition-colors hover:text-brand"
+                >
+                  Email : {CONTACT.email}
+                </a>
               </div>
 
               <form noValidate onSubmit={onSubmit} className="flex flex-col gap-[17.2px]">

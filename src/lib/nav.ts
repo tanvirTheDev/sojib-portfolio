@@ -16,6 +16,7 @@ export const NAV_LINKS: NavLink[] = [
 export const CONTACT = {
   email: "sojibrahmanuxui@gmail.com",
   phone: "+880 1568 846132",
+  calendly: "https://calendly.com/showfill",
 } as const;
 
 export type Social = { label: string; url?: string };
