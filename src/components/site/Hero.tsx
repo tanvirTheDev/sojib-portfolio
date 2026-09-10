@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "motion/react";
-import { Button } from "@/components/ui/Button";
-import { SendIcon } from "@/components/ui/Icons";
 import { SplitText } from "@/components/motion/SplitText";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { Button } from "@/components/ui/Button";
+import { SendIcon } from "@/components/ui/Icons";
 import { EASE_OUT_EXPO } from "@/lib/motion";
+import { motion } from "motion/react";
+import Image from "next/image";
 
 const BIO =
   "I'm a product designer who works across web, SaaS, and mobile platforms. My focus is simple — create digital experiences that are intuitive, visually compelling, and grounded in real business goals. Whether it's a marketing website, a complex SaaS dashboard, or a mobile app, I believe good design should feel effortless to the user and deliver measurable value to the business.";
@@ -16,7 +16,7 @@ const HEADLINE = "text-[clamp(2rem,4.6vw,66px)] font-semibold text-ink";
 
 export function Hero() {
   return (
-    <section id="home" className="shell pt-[104px] lg:pt-[163px]">
+    <section id="home" className="shell pt-[104px] lg:pt-40.75">
       <div className="grid items-stretch gap-[23px] lg:grid-cols-[488fr_1209fr]">
         {/* ---------------- Profile card ---------------- */}
         <motion.div
@@ -140,7 +140,9 @@ export function Hero() {
                     text={[
                       { text: "I Design " },
                       { text: "Digital Products ", accent: true },
-                      { text: "That Look Better Work Smarter & Convert Better." },
+                      {
+                        text: "That Look Better Work Smarter & Convert Better.",
+                      },
                     ]}
                     className={`${HEADLINE} leading-[1.223] lg:w-full lg:max-w-[1179px]`}
                   />
@@ -149,7 +151,11 @@ export function Hero() {
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.9, duration: 0.8, ease: EASE_OUT_EXPO }}
+                  transition={{
+                    delay: 0.9,
+                    duration: 0.8,
+                    ease: EASE_OUT_EXPO,
+                  }}
                   className="max-w-[786px] text-[clamp(1rem,1.15vw,20px)] leading-[1.54] text-muted"
                 >
                   {BIO}
