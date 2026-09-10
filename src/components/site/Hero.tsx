@@ -17,13 +17,13 @@ const HEADLINE = "text-[clamp(2rem,4.6vw,66px)] font-semibold text-ink";
 export function Hero() {
   return (
     <section id="home" className="shell pt-[104px] lg:pt-[163px]">
-      <div className="grid items-end gap-[23px] lg:grid-cols-[488fr_1209fr]">
+      <div className="grid items-stretch gap-[23px] lg:grid-cols-[488fr_1209fr]">
         {/* ---------------- Profile card ---------------- */}
         <motion.div
           initial={{ opacity: 0, y: 56 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 0.15 }}
-          className="lg:h-[602.9px]"
+          className="lg:min-h-[602.9px]"
         >
           <TiltCard max={6} className="h-full">
             <div className="h-full rounded-media bg-white p-[5.14px] shadow-card">
@@ -73,9 +73,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 56 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE_OUT_EXPO }}
-          className="card-wash rounded-shell p-[5.375px] drop-shadow-[0_0_9px_rgba(0,0,0,0.05)] lg:h-[602.9px]"
+          className="card-wash flex flex-col rounded-shell p-[5.375px] drop-shadow-[0_0_9px_rgba(0,0,0,0.05)] lg:min-h-[602.9px]"
         >
-          <div className="flex h-full flex-col justify-end rounded-card border-[0.918px] border-line px-4 py-6 sm:px-6 sm:py-4">
+          <div className="flex h-full flex-1 flex-col justify-end rounded-card border-[0.918px] border-line px-4 py-6 sm:px-6 lg:py-[26px]">
             <div className="flex flex-col gap-[clamp(20px,2.4vw,36.7px)]">
               <div className="flex flex-col gap-[clamp(16px,1.9vw,29.4px)]">
                 {/* One heading for the whole statement; the runs inside are
