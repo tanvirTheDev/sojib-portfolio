@@ -75,7 +75,7 @@ export function Hero() {
           transition={{ duration: 1, ease: EASE_OUT_EXPO }}
           className="card-wash flex flex-col rounded-shell p-[5.375px] drop-shadow-[0_0_9px_rgba(0,0,0,0.05)] lg:min-h-[602.9px]"
         >
-          <div className="flex h-full flex-1 flex-col justify-end rounded-card border-[0.918px] border-line px-4 py-6 sm:px-6 lg:py-[26px]">
+          <div className="flex h-full flex-1 flex-col justify-end rounded-card border-[0.918px] border-line px-4 py-6 sm:px-6 lg:pt-[52.79px] lg:pb-4">
             <div className="flex flex-col gap-[clamp(20px,2.4vw,36.7px)]">
               <div className="flex flex-col gap-[clamp(16px,1.9vw,29.4px)]">
                 {/* One heading for the whole statement; the runs inside are
